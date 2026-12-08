@@ -229,3 +229,20 @@ main{max-width:1180px;margin:0 auto}
 .form-copy{font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);width:100%}
 .contacts .c-item .btn{margin:4px 0 16px}
 .contacts .c-big{display:block}
+
+/* Оплата */
+.pay-box{display:grid;gap:20px;margin-top:8px}
+.pay-qr{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center;max-width:360px}
+.pay-qr img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto;border-radius:10px}
+.pay-qr figcaption{margin-top:12px;font-size:14px;color:var(--gray-2)}
+.pay-qr a{color:var(--accent-ink);font-weight:600}
+.pay-req{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;max-width:560px}
+.pay-req summary{cursor:pointer;font-weight:700}
+.pay-req dl{margin:14px 0 0;display:grid;grid-template-columns:1fr;gap:2px 16px;font-size:14.5px}
+.pay-req dt{color:var(--gray-2);margin-top:8px}
+.pay-req dd{margin:0;font-weight:600;word-break:break-word}
+@media(min-width:760px){
+  .pay-box{grid-template-columns:auto 1fr;align-items:start}
+  .pay-req dl{grid-template-columns:auto 1fr}
+  .pay-req dt{margin-top:0}
+}
