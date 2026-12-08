@@ -5,7 +5,7 @@
     n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
   }
   // reveal on scroll
-  var els=document.querySelectorAll('.block h2,.lead,.steps li,.svc li,.price-list,.rv,.stat,.format,.quals li,.photo-pair,.c-item');
+  var els=document.querySelectorAll('.block h2,.block .lead,.steps li,.svc li,.price-list,.rv,.stat,.format,.quals li,.photo-pair,.c-item');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){el.classList.add('rev');io.observe(el);});
@@ -23,13 +23,12 @@
   if(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var fmt=(f.querySelector('input[name=format]:checked')||{}).value||'онлайн';
-      var age=f.age.value.trim(),time=f.time.value.trim(),name=f.name.value.trim(),note=f.note.value.trim();
-      f.age.classList.toggle('bad',!age);f.time.classList.toggle('bad',!time);
-      if(!age||!time){err.hidden=false;(age?f.time:f.age).focus();return;}
+      var age=f.age.value.trim(),city=f.city.value.trim(),note=f.note.value.trim(),time=f.time.value.trim(),name=f.name.value.trim();
+      var req=[f.age,f.city,f.note,f.time],bad=null;
+      req.forEach(function(el){var e=!el.value.trim();el.classList.toggle('bad',e);if(e&&!bad)bad=el;});
+      if(bad){err.hidden=false;bad.focus();return;}
       err.hidden=true;
-      var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятие.','Формат: '+fmt,'Возраст ребёнка: '+age,'Удобное время: '+time];
-      if(note)lines.push('Запрос: '+note);
+      var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятия с логопедом онлайн.','Возраст ребёнка: '+age,'Город / часовой пояс: '+city,'Что беспокоит: '+note,'Удобное время: '+time];
       if(name)lines.push('Меня зовут '+name+'.');
       window.open('https://wa.me/79687078633?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
     });
