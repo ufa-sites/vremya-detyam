@@ -28,12 +28,12 @@
   if(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var age=f.age.value.trim(),city=f.city.value.trim(),note=f.note.value.trim(),time=f.time.value.trim(),name=f.name.value.trim();
-      var req=[f.age,f.city,f.note,f.time],bad=null;
+      var age=f.age.value.trim(),city=f.city.value.trim(),time=f.time.value.trim(),name=f.name.value.trim();
+      var req=[f.age,f.city,f.time],bad=null;
       req.forEach(function(el){var e=!el.value.trim();el.classList.toggle('bad',e);if(e&&!bad)bad=el;});
       if(bad){err.hidden=false;bad.focus();return;}
       err.hidden=true;
-      var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятия с логопедом онлайн.','Возраст ребёнка: '+age,'Город / часовой пояс: '+city,'Что беспокоит: '+note,'Удобное время: '+time];
+      var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятия с логопедом онлайн.','Возраст ребёнка: '+age,'Город / часовой пояс: '+city,'Удобное время: '+time];
       if(name)lines.push('Меня зовут '+name+'.');
       var text=lines.join('\n'),to=(e.submitter&&e.submitter.getAttribute('data-to'))||'max';
       if(to==='wa'){window.open('https://wa.me/79687078633?text='+encodeURIComponent(text),'_blank','noopener');return;}
