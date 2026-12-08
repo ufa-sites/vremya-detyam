@@ -170,7 +170,7 @@ main{max-width:1180px;margin:0 auto}
   .stats-note{grid-column:1/-1;margin-top:24px}
   .svc{grid-template-columns:1fr 1fr;column-gap:40px}
   .price-list{padding:4px 28px}
-  .price-row{grid-template-columns:1fr 110px 220px;grid-template-areas:"n t c";align-items:center}
+  .price-row{grid-template-columns:1fr 180px 260px;grid-template-areas:"n t c";align-items:center}
   .p-cost{text-align:right}
   .reviews{grid-template-columns:1fr 1fr}
   .c-grid{grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:0}
@@ -221,3 +221,11 @@ main{max-width:1180px;margin:0 auto}
   .hero h1{font-size:clamp(48px,4.8vw,72px)}
   .about{display:block}
 }
+.exp{display:flex;align-items:baseline;gap:14px;margin-top:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:760px}
+.exp .num{color:var(--accent)}
+.exp span{color:var(--gray-2);font-size:16px}
+.p-real{color:var(--ink);font-weight:800;font-size:20px}
+.form-ok{margin:0;color:var(--accent-ink);font-weight:500}
+.form-copy{font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);width:100%}
+.contacts .c-item .btn{margin:4px 0 16px}
+.contacts .c-big{display:block}

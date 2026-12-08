@@ -19,7 +19,12 @@
     io2.observe(su);if(ct)io2.observe(ct);
   }
   // form -> WhatsApp
-  var f=document.getElementById('form'),err=document.getElementById('form-err');
+  var MAX='https://max.ru/u/f9LHodD0cOIkPSl88GZUpQwxB-FDwQvJfp4YLP-SbjBAaxatW8RgaA6yZA0';
+  function copyText(s){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy');}catch(x){}document.body.removeChild(ta);r?res():rej();});
+  }
+  var f=document.getElementById('form'),err=document.getElementById('form-err'),ok=document.getElementById('form-ok'),cp=document.getElementById('form-copy');
   if(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
@@ -30,7 +35,11 @@
       err.hidden=true;
       var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятия с логопедом онлайн.','Возраст ребёнка: '+age,'Город / часовой пояс: '+city,'Что беспокоит: '+note,'Удобное время: '+time];
       if(name)lines.push('Меня зовут '+name+'.');
-      window.open('https://wa.me/79687078633?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+      var text=lines.join('\n'),to=(e.submitter&&e.submitter.getAttribute('data-to'))||'max';
+      if(to==='wa'){window.open('https://wa.me/79687078633?text='+encodeURIComponent(text),'_blank','noopener');return;}
+      var pr=copyText(text);
+      window.open(MAX,'_blank','noopener');
+      pr.then(function(){ok.hidden=false;cp.hidden=true;},function(){ok.hidden=true;cp.value=text;cp.hidden=false;cp.select();});
     });
   }
 })();
