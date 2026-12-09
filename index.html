@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Логопед онлайн — занятия с логопедом-дефектологом из любого города | Время детям (демо)</title>
-<meta name="description" content="«Время детям» — онлайн-школа логопеда. Занятия с логопедом онлайн из дома, из любого города: логопед-дефектолог, нейропсихолог Колодей Людмила Григорьевна. Оставьте заявку в Макс или WhatsApp — подберём время.">
+<meta name="description" content="«Время детям» — онлайн-школа логопеда. Занятия с логопедом онлайн из дома, из любого города: логопед-дефектолог, нейропсихолог Колодей Людмила Григорьевна. Оставьте заявку в Макс — подберём время.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
@@ -140,7 +140,7 @@
   <h2>Как мы <span class="muted">работаем</span></h2>
   <ul class="quals">
     <li>Подбираем программу с учётом возраста и особенностей речевого развития.</li>
-    <li>Индивидуальный подход к каждому ребёнку и гарантированный результат.</li>
+    <li>Индивидуальный подход к каждому ребёнку.</li>
     <li>Научим родителей правильно выполнять артикуляционные позы совместно с ребёнком.</li>
     <li>Не смотрим мультики — с детьми занимаются реальные логопеды.</li>
   </ul>
@@ -201,7 +201,7 @@
 <section id="signup" class="block signup">
   <p class="eyebrow">Заявка</p>
   <h2>Записаться к логопеду <span class="muted">онлайн</span></h2>
-  <p class="lead">Заполните форму: текст заявки скопируется, и откроется чат в Макс — вставьте его и отправьте. Можно отправить и в WhatsApp.</p>
+  <p class="lead">Заполните форму: текст заявки скопируется, и откроется чат в Макс — вставьте его и отправьте.</p>
   <form id="form" class="form" novalidate>
     <label class="field">
       <span>Возраст ребёнка</span>
@@ -219,12 +219,15 @@
       <span>Ваше имя <i>(необязательно)</i></span>
       <input name="name" type="text" autocomplete="given-name">
     </label>
-    <p class="form-err" id="form-err" hidden>Заполните, пожалуйста, все поля, кроме имени.</p>
-    <button class="btn btn-accent btn-wide" type="submit" data-to="max">Скопировать и открыть Макс</button>
-    <button class="btn btn-line btn-wide" type="submit" data-to="wa">Отправить в WhatsApp</button>
+    <label class="consent">
+      <input name="consent" type="checkbox" required>
+      <span>Я даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a></span>
+    </label>
+    <p class="form-err" id="form-err" hidden>Заполните, пожалуйста, все поля, кроме имени, и отметьте согласие.</p>
+    <button class="btn btn-accent btn-wide" type="submit">Скопировать и открыть Макс</button>
     <p class="form-ok" id="form-ok" hidden>Текст заявки скопирован — вставьте его в чат Макс и отправьте.</p>
     <textarea class="form-copy" id="form-copy" rows="6" readonly hidden aria-label="Текст заявки"></textarea>
-    <p class="privacy">Данные никуда не отправляются: сайт — демо без сервера. Текст заявки копируется — вставьте его в чат.</p>
+    <p class="privacy">Сайт не хранит и не отправляет ваши данные: текст заявки копируется на вашем устройстве, и вы сами отправляете его в чат Макс. Хостинг может автоматически вести технические журналы (IP-адрес, браузер) для работы сайта; для идентификации посетителей они не используются. Пожалуйста, не указывайте в заявке диагнозы и другие сведения о здоровье. Подробнее — в <a href="politika.html">политике обработки персональных данных</a> и <a href="soglasie.html">согласии</a>.</p>
   </form>
 </section>
 
@@ -249,6 +252,9 @@
 <footer class="footer">
   <img class="foot-logo" src="img/logo.svg" width="96" height="96" alt="Логотип «Время детям»" loading="lazy">
   <p><b>Время детям</b> — онлайн-школа логопеда. Логопед-дефектолог Колодей Людмила Григорьевна · <a href="tel:+79687078633">+7 968 707-86-33</a> · <a href="https://max.ru/u/f9LHodD0cOIkPSl88GZUpQwxB-FDwQvJfp4YLP-SbjBAaxatW8RgaA6yZA0" target="_blank" rel="noopener">Макс</a> · <a href="https://vk.ru/logo_ludmila_k" target="_blank" rel="noopener">ВКонтакте</a></p>
+  <!-- TODO: e-mail, адрес — ждём от клиента -->
+  <p>ИП Колодей Людмила Григорьевна · ИНН 301709796713 · ОГРНИП 317505300037900</p>
+  <p class="foot-docs"><a href="politika.html">Политика обработки персональных данных</a> · <a href="soglasie.html">Согласие на обработку персональных данных</a></p>
   <p class="demo-note">Демо-концепт, не официальный сайт, удалим по первой просьбе.</p>
 </footer>
 

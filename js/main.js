@@ -18,7 +18,7 @@
     if(hero){hero.id=hero.id||'hero';io2.observe(hero);}
     io2.observe(su);if(ct)io2.observe(ct);
   }
-  // form -> WhatsApp
+  // form -> MAX (текст копируется, данные не уходят в URL)
   var MAX='https://max.ru/u/f9LHodD0cOIkPSl88GZUpQwxB-FDwQvJfp4YLP-SbjBAaxatW8RgaA6yZA0';
   function copyText(s){
     if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s);
@@ -26,17 +26,21 @@
   }
   var f=document.getElementById('form'),err=document.getElementById('form-err'),ok=document.getElementById('form-ok'),cp=document.getElementById('form-copy');
   if(f){
+    f.consent.addEventListener('change',function(){if(this.checked)this.closest('.consent').classList.remove('bad');});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var age=f.age.value.trim(),city=f.city.value.trim(),time=f.time.value.trim(),name=f.name.value.trim();
       var req=[f.age,f.city,f.time],bad=null;
       req.forEach(function(el){var e=!el.value.trim();el.classList.toggle('bad',e);if(e&&!bad)bad=el;});
+      var cs=f.consent,cl=cs.closest('.consent'),noC=!cs.checked;
+      cl.classList.toggle('bad',noC);if(noC&&!bad)bad=cs;
       if(bad){err.hidden=false;bad.focus();return;}
       err.hidden=true;
+      var soglasie=new URL('soglasie.html',location.href).href;
       var lines=['Здравствуйте, Людмила Григорьевна! Хочу записаться на занятия с логопедом онлайн.','Возраст ребёнка: '+age,'Город / часовой пояс: '+city,'Удобное время: '+time];
       if(name)lines.push('Меня зовут '+name+'.');
-      var text=lines.join('\n'),to=(e.submitter&&e.submitter.getAttribute('data-to'))||'max';
-      if(to==='wa'){window.open('https://wa.me/79687078633?text='+encodeURIComponent(text),'_blank','noopener');return;}
+      lines.push('Даю согласие на обработку персональных данных: '+soglasie);
+      var text=lines.join('\n');
       var pr=copyText(text);
       window.open(MAX,'_blank','noopener');
       pr.then(function(){ok.hidden=false;cp.hidden=true;},function(){ok.hidden=true;cp.value=text;cp.hidden=false;cp.select();});
